@@ -68,7 +68,7 @@ export default function AdminPage() {
 
   return (
     <div className="bg-[#FAF7F2] min-h-screen text-charcoal flex flex-col md:flex-row font-sans">
-      
+
       {/* 1. MOBILE HEADER BAR */}
       <div className="md:hidden sticky top-0 z-40 bg-white border-b border-cream-dark/30 h-16 px-4 flex items-center justify-between">
         <button
@@ -97,9 +97,8 @@ export default function AdminPage() {
 
       {/* 3. FIXED LEFT SIDEBAR */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-[260px] bg-white border-r border-cream-dark/30 flex flex-col transition-transform duration-300 md:translate-x-0 ${
-          isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed inset-y-0 left-0 z-50 w-[260px] bg-white border-r border-cream-dark/30 flex flex-col transition-transform duration-300 md:translate-x-0 ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
       >
         {/* Toggle close button inside sidebar on mobile */}
         <button
@@ -134,11 +133,10 @@ export default function AdminPage() {
               setActiveSection('bookings');
               setIsMobileMenuOpen(false);
             }}
-            className={`w-full px-5 py-3.5 rounded-md flex items-center gap-3 relative transition-all duration-300 text-left cursor-pointer ${
-              activeSection === 'bookings'
+            className={`w-full px-5 py-3.5 rounded-md flex items-center gap-3 relative transition-all duration-300 text-left cursor-pointer ${activeSection === 'bookings'
                 ? 'bg-sage/10 text-sage font-semibold'
                 : 'text-charcoal/60 hover:bg-cream'
-            }`}
+              }`}
           >
             {activeSection === 'bookings' && (
               <div className="absolute left-0 top-3 bottom-3 w-[3px] bg-sage rounded-r" />
@@ -161,11 +159,10 @@ export default function AdminPage() {
               setActiveSection('gift-certs');
               setIsMobileMenuOpen(false);
             }}
-            className={`w-full px-5 py-3.5 rounded-md flex items-center gap-3 relative transition-all duration-300 text-left cursor-pointer ${
-              activeSection === 'gift-certs'
+            className={`w-full px-5 py-3.5 rounded-md flex items-center gap-3 relative transition-all duration-300 text-left cursor-pointer ${activeSection === 'gift-certs'
                 ? 'bg-sage/10 text-sage font-semibold'
                 : 'text-charcoal/60 hover:bg-cream'
-            }`}
+              }`}
           >
             {activeSection === 'gift-certs' && (
               <div className="absolute left-0 top-3 bottom-3 w-[3px] bg-sage rounded-r" />
@@ -188,11 +185,10 @@ export default function AdminPage() {
               setActiveSection('availability');
               setIsMobileMenuOpen(false);
             }}
-            className={`w-full px-5 py-3.5 rounded-md flex items-center gap-3 relative transition-all duration-300 text-left cursor-pointer ${
-              activeSection === 'availability'
+            className={`w-full px-5 py-3.5 rounded-md flex items-center gap-3 relative transition-all duration-300 text-left cursor-pointer ${activeSection === 'availability'
                 ? 'bg-sage/10 text-sage font-semibold'
                 : 'text-charcoal/60 hover:bg-cream'
-            }`}
+              }`}
           >
             {activeSection === 'availability' && (
               <div className="absolute left-0 top-3 bottom-3 w-[3px] bg-sage rounded-r" />
@@ -208,11 +204,10 @@ export default function AdminPage() {
               setActiveSection('services');
               setIsMobileMenuOpen(false);
             }}
-            className={`w-full px-5 py-3.5 rounded-md flex items-center gap-3 relative transition-all duration-300 text-left cursor-pointer ${
-              activeSection === 'services'
+            className={`w-full px-5 py-3.5 rounded-md flex items-center gap-3 relative transition-all duration-300 text-left cursor-pointer ${activeSection === 'services'
                 ? 'bg-sage/10 text-sage font-semibold'
                 : 'text-charcoal/60 hover:bg-cream'
-            }`}
+              }`}
           >
             {activeSection === 'services' && (
               <div className="absolute left-0 top-3 bottom-3 w-[3px] bg-sage rounded-r" />
@@ -228,11 +223,10 @@ export default function AdminPage() {
               setActiveSection('media');
               setIsMobileMenuOpen(false);
             }}
-            className={`w-full px-5 py-3.5 rounded-md flex items-center gap-3 relative transition-all duration-300 text-left cursor-pointer ${
-              activeSection === 'media'
+            className={`w-full px-5 py-3.5 rounded-md flex items-center gap-3 relative transition-all duration-300 text-left cursor-pointer ${activeSection === 'media'
                 ? 'bg-sage/10 text-sage font-semibold'
                 : 'text-charcoal/60 hover:bg-cream'
-            }`}
+              }`}
           >
             {activeSection === 'media' && (
               <div className="absolute left-0 top-3 bottom-3 w-[3px] bg-sage rounded-r" />
@@ -271,9 +265,9 @@ export default function AdminPage() {
 
       {/* 4. MAIN CONTENT AREA */}
       <main className="flex-1 md:ml-[260px] min-h-screen flex flex-col bg-[#FAF7F2]">
-        
+
         <div className="flex-1 px-4 py-8 sm:px-8 sm:py-10 max-w-7xl w-full mx-auto space-y-10">
-          
+
           {loading ? (
             <div className="flex flex-col items-center justify-center py-32 space-y-4">
               <RefreshCw className="w-10 h-10 text-sage animate-spin" />
@@ -286,7 +280,7 @@ export default function AdminPage() {
               {/* CONTENT FOR MEDIA MANAGER */}
               {activeSection === 'media' && (
                 <div className="space-y-12">
-                  
+
                   {/* ANCHOR NAVIGATION BAR */}
                   <div className="sticky top-0 sm:top-4 z-30 bg-[#FAF7F2]/90 backdrop-blur-md py-4 border-b border-cream-dark/25 flex flex-wrap gap-2.5">
                     <button
@@ -373,7 +367,7 @@ export default function AdminPage() {
 
         {/* FOOTER */}
         <footer className="mt-auto bg-white border-t border-cream-dark/20 py-6 text-center text-xs text-charcoal-light/50 font-sans">
-          <p>&copy; {new Date().getFullYear()} The Brow Manor &middot; Studio Desk by Gloss Web Studio</p>
+          <p>&copy; {new Date().getFullYear()} The Brow Manor</p>
         </footer>
       </main>
 
