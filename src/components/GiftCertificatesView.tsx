@@ -13,12 +13,11 @@ interface GiftCertificatesViewProps {
 const CERTIFICATE_VALUES = [100, 200, 500, 1000, 2000];
 
 export default function GiftCertificatesView({ setCurrentTab }: GiftCertificatesViewProps) {
-  const [step, setStep] = useState<1 | 2>(1);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
   const [selectedValue, setSelectedValue] = useState<number | null>(null);
   const [selectedOccasion, setSelectedOccasion] = useState<string | null>(null);
   const [sendToMyself, setSendToMyself] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [charCount, setCharCount] = useState(0);
   const [formData, setFormData] = useState({
@@ -126,10 +125,10 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
         console.error('Error saving gift request to Firestore:', err);
       }
 
-      setIsSubmitted(true);
+      setStep(3);
     } catch (error) {
       console.error('Gift certificate request error:', error);
-      setIsSubmitted(true);
+      setStep(3);
     } finally {
       setIsSubmitting(false);
     }
@@ -137,7 +136,6 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
 
   const handleReset = () => {
     setStep(1);
-    setIsSubmitted(false);
     setSelectedValue(null);
     setSelectedOccasion(null);
     setSendToMyself(false);
@@ -202,12 +200,13 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
       </section>
 
       {/* Step Progress Indicator */}
-      {!isSubmitted && (
+      {step <= 3 && (
         <div className="max-w-3xl mx-auto px-4 pt-8">
           <div className="flex items-center gap-0">
             {[
               { num: 1, label: 'Gift Details' },
               { num: 2, label: 'Review & Request' },
+              { num: 3, label: 'Payment' },
             ].map((s, i) => (
               <React.Fragment key={s.num}>
                 <div className="flex flex-col items-center gap-1.5 flex-1">
@@ -219,10 +218,10 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
                     }`}>
                     {step > s.num ? <Check className="w-3.5 h-3.5" /> : s.num}
                   </div>
-                  <span className={`text-[10px] uppercase tracking-wider font-sans text-center leading-tight ${step === s.num ? 'text-sage font-semibold' : 'text-charcoal-light'
+                  <span className={`text-[10px] uppercase tracking-wider font-sans text-center leading-tight ${step === s.num ? 'text-sage font-semibold' : step > s.num ? 'text-rose' : 'text-charcoal-light'
                     }`}>{s.label}</span>
                 </div>
-                {i < 1 && (
+                {i < 2 && (
                   <div className={`h-px flex-1 mb-5 transition-all ${step > s.num ? 'bg-rose' : 'bg-cream-dark/30'}`} />
                 )}
               </React.Fragment>
@@ -235,7 +234,7 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
         <div className="max-w-2xl mx-auto">
 
           {/* SUCCESS STATE */}
-          {isSubmitted ? (
+          {step === 3 ? (
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
