@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Gift, Star, Send, Shield, Clock, RefreshCw, ChevronRight, ChevronLeft, Check } from 'lucide-react';
-import { sendGiftRequestReceivedEmail } from '../lib/resend';
+import { sendGiftRequestReceivedEmail, sendEmail } from '../lib/resend';
 import { db } from '../lib/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { PAYID_CONFIG } from '../lib/payid';
@@ -28,6 +28,8 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
     message: '',
   });
   const [paymentReference, setPaymentReference] = useState<string>('');
+  const [paymentDone, setPaymentDone] = useState(false);
+  const [paymentNotifyLoading, setPaymentNotifyLoading] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -143,6 +145,8 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
     setErrors({});
     setFormData({ buyerEmail: '', recipientName: '', recipientEmail: '', senderName: '', message: '' });
     setPaymentReference('');
+    setPaymentDone(false);
+    setPaymentNotifyLoading(false);
   };
 
   return (
@@ -326,6 +330,77 @@ export default function GiftCertificatesView({ setCurrentTab }: GiftCertificates
                       </div>
                     ))}
                   </div>
+                </div>
+
+                {/* Payment done button */}
+                <div className="border-t border-rose/10 pt-6">
+                  {!paymentDone ? (
+                    <div className="space-y-3 text-center">
+                      <p className="text-xs text-charcoal-light font-sans">Once you have sent the payment, let Leticia know below:</p>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          setPaymentNotifyLoading(true);
+                          try {
+                            await sendEmail(
+                              'leticiaeast04@gmail.com',
+                              `Payment Sent — Gift Certificate ${paymentReference}`,
+                              `<div style="font-family:Georgia,serif;padding:40px;background:#FDFAF5;">
+                                <h2 style="color:#1B2A4A;font-weight:300;">Payment Notification</h2>
+                                <p style="color:#5C5147;">A customer has confirmed they have sent payment for their gift certificate request.</p>
+                                <table style="width:100%;border-collapse:collapse;margin-top:20px;">
+                                  <tr><td style="padding:8px 0;border-bottom:1px solid #E8DDD0;color:#9B8E85;font-size:12px;font-family:Arial;">Reference</td><td style="padding:8px 0;border-bottom:1px solid #E8DDD0;text-align:right;font-family:monospace;font-weight:bold;color:#1B2A4A;">${paymentReference}</td></tr>
+                                  <tr><td style="padding:8px 0;border-bottom:1px solid #E8DDD0;color:#9B8E85;font-size:12px;font-family:Arial;">Amount</td><td style="padding:8px 0;border-bottom:1px solid #E8DDD0;text-align:right;color:#C9A84C;font-size:18px;">A$${selectedValue}</td></tr>
+                                  <tr><td style="padding:8px 0;border-bottom:1px solid #E8DDD0;color:#9B8E85;font-size:12px;font-family:Arial;">From</td><td style="padding:8px 0;border-bottom:1px solid #E8DDD0;text-align:right;color:#1B2A4A;">${formData.senderName}</td></tr>
+                                  <tr><td style="padding:8px 0;color:#9B8E85;font-size:12px;font-family:Arial;">Buyer Email</td><td style="padding:8px 0;text-align:right;color:#1B2A4A;">${formData.buyerEmail}</td></tr>
+                                </table>
+                                <p style="margin-top:20px;color:#5C5147;font-size:13px;">Please check your PayID for the payment and issue the certificate once confirmed.</p>
+                              </div>`
+                            );
+                          } catch (err) {
+                            console.error('Payment notify error:', err);
+                          } finally {
+                            setPaymentNotifyLoading(false);
+                            setPaymentDone(true);
+                          }
+                        }}
+                        disabled={paymentNotifyLoading}
+                        className="w-full py-4 bg-rose hover:bg-blush-dark text-cream text-xs uppercase tracking-widest font-semibold rounded-xs shadow-md transition-colors cursor-pointer flex items-center justify-center gap-2 font-sans disabled:opacity-60 disabled:cursor-not-allowed"
+                      >
+                        {paymentNotifyLoading ? (
+                          <>
+                            <span>Notifying Leticia</span>
+                            <span className="flex gap-1">
+                              <span className="w-1.5 h-1.5 rounded-full bg-cream animate-bounce" style={{ animationDelay: '0ms' }} />
+                              <span className="w-1.5 h-1.5 rounded-full bg-cream animate-bounce" style={{ animationDelay: '150ms' }} />
+                              <span className="w-1.5 h-1.5 rounded-full bg-cream animate-bounce" style={{ animationDelay: '300ms' }} />
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <Check className="w-4 h-4" />
+                            I've Sent My Payment
+                          </>
+                        )}
+                      </button>
+                      <p className="text-[11px] text-charcoal-light/60 font-sans">
+                        This lets Leticia know to look out for your payment — she will confirm and email your certificate shortly.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="bg-green-50 border border-green-200 rounded-xs p-5 text-center space-y-2">
+                      <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mx-auto">
+                        <Check className="w-5 h-5 text-green-600" />
+                      </div>
+                      <p className="text-sm font-serif font-light text-green-900">Payment notification sent to Leticia</p>
+                      <p className="text-xs text-green-700 font-sans leading-relaxed animate-fade-in text-center">
+                        Leticia has been notified that your payment is on its way. She will confirm receipt and email your beautifully presented gift certificate — usually within a few hours.
+                      </p>
+                      <p className="text-[11px] text-green-600/70 font-sans mt-1 text-center">
+                        Reference: <strong className="font-mono">{paymentReference}</strong>
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 {/* Divider + social + reset */}

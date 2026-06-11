@@ -1,7 +1,7 @@
 const RESEND_API_KEY = import.meta.env.VITE_RESEND_API_KEY || '';
 const LETICIA_EMAIL = 'leticiaeast04@gmail.com';
 const FROM_EMAIL = 'The Brow Manor <onboarding@resend.dev>';
-async function sendEmail(to: string, subject: string, html: string): Promise<boolean> {
+export async function sendEmail(to: string, subject: string, html: string): Promise<boolean> {
   try {
     if (!RESEND_API_KEY) {
       console.warn('VITE_RESEND_API_KEY is not defined. Email mock-sent to console.');
